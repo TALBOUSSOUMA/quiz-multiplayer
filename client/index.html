@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Multiplayer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Quiz Multiplayer</h1>
+        
+        <div id="menu">
+            <div class="card">
+                <h2>Créer une partie</h2>
+                <label>Nombre de questions :</label>
+                <input type="number" id="nbQuestions" min="1" max="20" value="5">
+                <button id="createBtn">Créer la partie</button>
+            </div>
+            
+            <div class="card">
+                <h2>Rejoindre une partie</h2>
+                <label>Code de session :</label>
+                <input type="text" id="joinCode" placeholder="Ex: ABC123">
+                <label>Pseudo :</label>
+                <input type="text" id="pseudo" placeholder="Votre pseudo">
+                <button id="joinBtn">Rejoindre</button>
+            </div>
+        </div>
+        
+        <div id="lobby" style="display:none;">
+            <div class="card">
+                <h2>🏠 Lobby</h2>
+                <p>Code de session : <strong id="sessionCode"></strong></p>
+                <p>Joueurs connectés :</p>
+                <ul id="playersList"></ul>
+                <button id="startGameBtn" style="display:none;">🚀 Démarrer la partie</button>
+                <p id="waitingMsg" style="display:none;">En attente que l'hôte démarre la partie...</p>
+            </div>
+        </div>
+        
+        <div id="game" style="display:none;">
+            <div class="card">
+                <div id="questionHeader">
+                    <span id="questionCounter"></span>
+                    <span id="timer">⏱️ 10s</span>
+                </div>
+                <h2 id="questionText"></h2>
+                <div id="answers" class="answers-grid"></div>
+                <div id="scores" class="scores"></div>
+            </div>
+        </div>
+        
+        <div id="gameOver" style="display:none;">
+            <div class="card">
+                <h2>🏆 Partie terminée !</h2>
+                <h3>Classement final</h3>
+                <div id="finalScores"></div>
+                <button onclick="location.reload()">🏠 Retour à l'accueil</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
